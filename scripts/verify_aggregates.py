@@ -21,4 +21,8 @@ assert [sum(int(x[k]) for x in matrix) for k in ("explicit_zero", "required", "u
 assert sum(m["ai_outcomes"].values()) == m["ai_assessed"] == 20
 assert m["ai_selected"] == 100
 assert m["actual_index_cells"] == 93
+groups = read("employer_group_summary.csv")
+assert sum(int(x["ordinary_observations"]) for x in groups) == m["ordinary_listings"] == 865
+assert m["all_nz_signals"] - m["ordinary_listings"] == 51
+assert m["unresolved_location_records"] == 645 and m["retained_records"] == 2034
 print("PASS: 31 index comparisons, 224 JD observations, title matrix and AI outcomes reconcile.")
