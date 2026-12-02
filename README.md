@@ -1,10 +1,14 @@
 # NZ Labour Market Intelligence
 
-**Independent Business Analysis & Data Analytics case study | New Zealand | December 2026**
+**Independent Business Analysis and Data Analytics case study**
+
+New Zealand, December 2026.
 
 A decision-support prototype that combines official labour advertising indices, employer listing audits, explicit experience-requirement analysis and an AI-assisted review pilot. The objective is to help career advisers and workforce analysts identify where demand has changed, what the evidence says about entry barriers, and which decisions require further validation.
 
-[Business problem](#1-business-problem) | [Descriptive analysis](#3-descriptive-analysis-and-insights) | [Recommendations](#4-recommendations-and-release-roadmap) | [Power BI model](#5-technical-implementation) | [Validation](#6-requirements-validation-and-governance)
+**Explore the case study:** [Business problem](#1-business-problem), [descriptive analysis](#3-descriptive-analysis-and-insights), [recommendations](#4-recommendations-and-release-roadmap), [Power BI model](#5-technical-implementation) and [validation](#6-requirements-validation-and-governance).
+
+[View the website case study](https://griffinchau.pages.dev/#project/nz-labour-market) · [Report files](reports/)
 
 ![Executive summary of audited evidence](assets/project-overview.svg)
 
@@ -40,7 +44,7 @@ These are analyst-defined stakeholder personas and requirements, not evidence of
 
 The official indices describe relative advertising movements, not headcounts. Employer inventories are snapshots, not new-ad flows. JD and AI samples are separate and may overlap other evidence; never add them to estimate total market demand.
 
-[Official comparison data](data/official_october_comparisons.csv) | [Portfolio metrics](data/portfolio_metrics.json) | [Experience data](data/experience_summary.csv)
+Download the [official comparison data](data/official_october_comparisons.csv), [portfolio metrics](data/portfolio_metrics.json) and [experience data](data/experience_summary.csv).
 
 ## 3. Descriptive analysis and insights
 
@@ -212,11 +216,11 @@ Distinct evidence grains remain separate throughout the pipeline.
 | FactAIProgress | AI run selected/assessed counts |
 | FactSourceAudit | Official source-frequency audit total |
 
-[Detailed star schema](powerbi/STAR_SCHEMA.md) | [DAX definitions](powerbi/measures.dax) | [DAX QA queries](powerbi/QA_queries.dax) | [SQL](sql/index_comparisons.sql)
+Technical references: [detailed star schema](powerbi/STAR_SCHEMA.md), [DAX definitions](powerbi/measures.dax), [DAX QA queries](powerbi/QA_queries.dax) and [SQL](sql/index_comparisons.sql).
 
 ### Report walkthrough
 
-The final Power BI Desktop report has seven pages: Executive Summary; Labour Demand Intelligence; Career Level & Experience Analysis; AI Classification & Review Workflow; Employer & Industry Intelligence; Data Quality & Governance; Employer Board Detail. Existing summary visuals above provide a browser-friendly walkthrough. The full report source supplied by the owner has been inspected; its public redistribution is pending review of the more granular employer-derived aggregates. No incomplete PBIP pointer or earlier report is represented as the final executable deliverable.
+The final Power BI Desktop report has seven pages: Executive Summary; Labour Demand Intelligence; Career Level & Experience Analysis; AI Classification & Review Workflow; Employer & Industry Intelligence; Data Quality & Governance; Employer Board Detail. The final seven-page PDF exported from the supplied Desktop project has been visually reviewed; headline figures reconcile, and the board appendix is sorted by NZ signals. The [report files directory](reports/) identifies the final report and its publication status. Existing summary visuals above are data-derived, not report screenshots. The full Desktop source has been inspected; public redistribution of the granular employer-derived aggregates requires source-rights review. No incomplete PBIP pointer or earlier report is represented as the final executable deliverable.
 
 ## 6. Requirements, validation and governance
 
