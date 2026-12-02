@@ -10,6 +10,8 @@ A decision-support prototype that combines official labour advertising indices, 
 
 **[View the full Power BI report (PDF)](reports/NZ_Labour_Market_Intelligence_Report.pdf)**
 
+**[Download the editable Power BI project (ZIP)](powerbi/NZ_Labour_Market_Intelligence_PowerBI.zip)**
+
 [Explore the website case study](https://griffinchau.pages.dev/#project/nz-labour-market) or [browse the report files](reports/).
 
 ![Executive summary of audited evidence](assets/project-overview.svg)
@@ -222,7 +224,7 @@ Technical references: [detailed star schema](powerbi/STAR_SCHEMA.md), [DAX defin
 
 ### Report walkthrough
 
-The final Power BI Desktop report has seven pages: Executive Summary; Labour Demand Intelligence; Career Level & Experience Analysis; AI Classification & Review Workflow; Employer & Industry Intelligence; Data Quality & Governance; Employer Board Detail. The final seven-page PDF exported from the supplied Desktop project has been visually reviewed; headline figures reconcile, and the board appendix is sorted by NZ signals. The [published Power BI report (PDF)](reports/NZ_Labour_Market_Intelligence_Report.pdf) provides the full seven-page presentation. Existing summary visuals above are data-derived, not report screenshots. The full Desktop source has been inspected; public redistribution of the granular employer-derived aggregates requires source-rights review. No incomplete PBIP pointer or earlier report is represented as the final executable deliverable.
+The final Power BI Desktop report has seven pages: Executive Summary; Labour Demand Intelligence; Career Level & Experience Analysis; AI Classification & Review Workflow; Employer & Industry Intelligence; Data Quality & Governance; Employer Board Detail. The final seven-page PDF exported from the supplied Desktop project has been visually reviewed; headline figures reconcile, and the board appendix is sorted by NZ signals. The [published Power BI report (PDF)](reports/NZ_Labour_Market_Intelligence_Report.pdf) provides the full seven-page presentation. Existing summary visuals above are data-derived, not report screenshots. The owner-published [native Power BI project (ZIP)](powerbi/NZ_Labour_Market_Intelligence_PowerBI.zip) contains the report and semantic model. Extract the entire archive, open `NZLabourMarket/NZLabourMarket.pbip` in Power BI Desktop and refresh if needed. Source-specific reuse terms remain applicable; publication by the project owner does not establish unrestricted third-party redistribution rights.
 
 ## 6. Requirements, validation and governance
 

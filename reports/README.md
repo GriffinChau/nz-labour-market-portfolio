@@ -4,4 +4,4 @@ The final seven-page PDF exported from the Desktop-saved project was reviewed on
 
 **[View the full Power BI report (PDF)](NZ_Labour_Market_Intelligence_Report.pdf).** The project owner has uploaded the report to this directory. See the [main case study](../README.md) for the existing summary visuals, findings and recommendations.
 
-The clean native source archive is named `NZ_Labour_Market_Intelligence_PowerBI.zip`. It is retained for private review of employer-derived aggregate data permissions before public redistribution. The [technical reference](../powerbi/README.md) is already available.
+The project owner has also published the [editable Power BI project (ZIP)](../powerbi/NZ_Labour_Market_Intelligence_PowerBI.zip). Extract the archive before opening the PBIP. Source-specific reuse terms apply. The [technical reference](../powerbi/README.md) is already available.

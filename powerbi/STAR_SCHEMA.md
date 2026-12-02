@@ -79,6 +79,6 @@ Physical tables and relationships unchanged. New measures supply a labelled defa
 
 ## V2.2 portfolio refinement
 
-Short employer/division labels, exact retained count, AI outcome percentages, location unresolved rate and a redesigned quality/governance page. Original fact rows and all 17 relationships preserved; DimDivision has one additional display-only attribute. Static checks passed; the final seven-page Desktop PDF confirms rendering. Full slicer and live DAX UAT remain separate. The exact final Desktop-saved PBIP and PBIX are not included.
+Short employer/division labels, exact retained count, AI outcome percentages, location unresolved rate and a redesigned quality/governance page. Original fact rows and all 17 relationships preserved; DimDivision has one additional display-only attribute. Static checks passed; the final seven-page Desktop PDF confirms rendering. Full slicer and live DAX UAT remain separate. The [clean native Power BI project (ZIP)](NZ_Labour_Market_Intelligence_PowerBI.zip) is available. No separate PBIX file is supplied.
 
 ![Actual V2.2 Power BI Desktop Model View](../assets/powerbi-model-view.webp)
