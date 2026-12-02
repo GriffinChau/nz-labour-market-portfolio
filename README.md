@@ -8,7 +8,9 @@ A decision-support prototype that combines official labour advertising indices, 
 
 **Explore the case study:** [Business problem](#1-business-problem), [descriptive analysis](#3-descriptive-analysis-and-insights), [recommendations](#4-recommendations-and-release-roadmap), [Power BI model](#5-technical-implementation) and [validation](#6-requirements-validation-and-governance).
 
-[View the website case study](https://griffinchau.pages.dev/#project/nz-labour-market) · [Report files](reports/)
+**[View the full Power BI report (PDF)](reports/NZ_Labour_Market_Intelligence_Report.pdf)**
+
+[Explore the website case study](https://griffinchau.pages.dev/#project/nz-labour-market) or [browse the report files](reports/).
 
 ![Executive summary of audited evidence](assets/project-overview.svg)
 
@@ -220,7 +222,7 @@ Technical references: [detailed star schema](powerbi/STAR_SCHEMA.md), [DAX defin
 
 ### Report walkthrough
 
-The final Power BI Desktop report has seven pages: Executive Summary; Labour Demand Intelligence; Career Level & Experience Analysis; AI Classification & Review Workflow; Employer & Industry Intelligence; Data Quality & Governance; Employer Board Detail. The final seven-page PDF exported from the supplied Desktop project has been visually reviewed; headline figures reconcile, and the board appendix is sorted by NZ signals. The [report files directory](reports/) identifies the final report and its publication status. Existing summary visuals above are data-derived, not report screenshots. The full Desktop source has been inspected; public redistribution of the granular employer-derived aggregates requires source-rights review. No incomplete PBIP pointer or earlier report is represented as the final executable deliverable.
+The final Power BI Desktop report has seven pages: Executive Summary; Labour Demand Intelligence; Career Level & Experience Analysis; AI Classification & Review Workflow; Employer & Industry Intelligence; Data Quality & Governance; Employer Board Detail. The final seven-page PDF exported from the supplied Desktop project has been visually reviewed; headline figures reconcile, and the board appendix is sorted by NZ signals. The [published Power BI report (PDF)](reports/NZ_Labour_Market_Intelligence_Report.pdf) provides the full seven-page presentation. Existing summary visuals above are data-derived, not report screenshots. The full Desktop source has been inspected; public redistribution of the granular employer-derived aggregates requires source-rights review. No incomplete PBIP pointer or earlier report is represented as the final executable deliverable.
 
 ## 6. Requirements, validation and governance
 
