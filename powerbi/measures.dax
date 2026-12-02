@@ -1,0 +1,214 @@
+// FactOfficialIndex | Blank for multiple series or periods; never sum index values.
+Index value = IF(HASONEVALUE(DimSeries[SeriesKey]) && HASONEVALUE(DimPeriod[PeriodKey]), SELECTEDVALUE(FactOfficialIndex[IndexValue]))
+
+// FactOfficialIndex | Fixed October period.
+Oct 2019 index = CALCULATE([Index value], REMOVEFILTERS(DimPeriod), DimPeriod[PeriodKey] = 201910)
+
+// FactOfficialIndex | Fixed October period.
+Oct 2025 index = CALCULATE([Index value], REMOVEFILTERS(DimPeriod), DimPeriod[PeriodKey] = 202510)
+
+// FactOfficialIndex | Fixed October period.
+Oct 2026 index = CALCULATE([Index value], REMOVEFILTERS(DimPeriod), DimPeriod[PeriodKey] = 202610)
+
+// FactOfficialIndex | Within-series relative change.
+Change vs 2019 = VAR B = [Oct 2019 index]
+VAR L = [Oct 2026 index]
+RETURN IF(NOT ISBLANK(B) && NOT ISBLANK(L), DIVIDE(L-B,B))
+
+// FactOfficialIndex | Within-series relative change.
+Change vs 2025 = VAR B = [Oct 2025 index]
+VAR L = [Oct 2026 index]
+RETURN IF(NOT ISBLANK(B) && NOT ISBLANK(L), DIVIDE(L-B,B))
+
+// FactOfficialIndex | 
+Positive change vs 2019 = VAR V = [Change vs 2019]
+RETURN IF(NOT ISBLANK(V) && V >= 0,V)
+
+// FactOfficialIndex | 
+Negative change vs 2019 = VAR V = [Change vs 2019]
+RETURN IF(NOT ISBLANK(V) && V < 0,V)
+
+// FactOfficialIndex | Fixed series; respects period.
+IT index = CALCULATE([Index value], REMOVEFILTERS(DimSeries), DimSeries[Series group] = "Industry", DimSeries[Dimension] = "IT")
+
+// FactOfficialIndex | Fixed series comparison.
+IT change vs 2019 = CALCULATE([Change vs 2019], REMOVEFILTERS(DimSeries), DimSeries[Series group] = "Industry", DimSeries[Dimension] = "IT")
+
+// FactOfficialIndex | Fixed series; respects period.
+Health care index = CALCULATE([Index value], REMOVEFILTERS(DimSeries), DimSeries[Series group] = "Industry", DimSeries[Dimension] = "Health care")
+
+// FactOfficialIndex | Fixed series comparison.
+Health care change vs 2019 = CALCULATE([Change vs 2019], REMOVEFILTERS(DimSeries), DimSeries[Series group] = "Industry", DimSeries[Dimension] = "Health care")
+
+// FactOfficialIndex | Fixed series; respects period.
+National total index = CALCULATE([Index value], REMOVEFILTERS(DimSeries), DimSeries[Series group] = "Total", DimSeries[Dimension] = "TOTALS")
+
+// FactOfficialIndex | Fixed series comparison.
+National total change vs 2019 = CALCULATE([Change vs 2019], REMOVEFILTERS(DimSeries), DimSeries[Series group] = "Total", DimSeries[Dimension] = "TOTALS")
+
+// FactOfficialIndex | 93 actual imported index cells, not ads.
+Loaded index values = COUNTROWS(FactOfficialIndex)
+
+// FactOfficialIndex | Selected detail or IT fallback.
+Detail index = VAR K = COALESCE(SELECTEDVALUE(DimSeries[SeriesKey]),CALCULATE(MAX(DimSeries[SeriesKey]),REMOVEFILTERS(DimSeries),DimSeries[Series group]="Industry",DimSeries[Dimension]="IT"))
+RETURN CALCULATE([Index value],REMOVEFILTERS(DimSeries),DimSeries[SeriesKey]=K)
+
+// FactOfficialIndex | Selected detail or IT fallback.
+Detail change vs 2019 = VAR K = COALESCE(SELECTEDVALUE(DimSeries[SeriesKey]),CALCULATE(MAX(DimSeries[SeriesKey]),REMOVEFILTERS(DimSeries),DimSeries[Series group]="Industry",DimSeries[Dimension]="IT"))
+RETURN CALCULATE([Change vs 2019],REMOVEFILTERS(DimSeries),DimSeries[SeriesKey]=K)
+
+// FactOfficialIndex | Selected detail or IT fallback.
+Detail change vs 2025 = VAR K = COALESCE(SELECTEDVALUE(DimSeries[SeriesKey]),CALCULATE(MAX(DimSeries[SeriesKey]),REMOVEFILTERS(DimSeries),DimSeries[Series group]="Industry",DimSeries[Dimension]="IT"))
+RETURN CALCULATE([Change vs 2025],REMOVEFILTERS(DimSeries),DimSeries[SeriesKey]=K)
+
+// FactOfficialIndex | Shows actual selected or default series.
+Detail series display = SELECTEDVALUE(DimSeries[Series label],"Industry | IT (default)")
+
+// FactOfficialIndex | Direct group selection; if cleared, only Industry rows are shown. Detail selection is isolated by visual interactions.
+Group increase = IF(ISFILTERED(DimSeries[Series group]) || SELECTEDVALUE(DimSeries[Series group]) = "Industry", [Positive change vs 2019])
+
+// FactOfficialIndex | Direct group selection; if cleared, only Industry rows are shown. Detail selection is isolated by visual interactions.
+Group decrease = IF(ISFILTERED(DimSeries[Series group]) || SELECTEDVALUE(DimSeries[Series group]) = "Industry", [Negative change vs 2019])
+
+// FactOfficialIndex | Direction color.
+Detail 2019 color = SWITCH(TRUE(),ISBLANK([Detail change vs 2019]),"#526474",[Detail change vs 2019]<0,"#B96350","#347F78")
+
+// FactOfficialIndex | Direction color.
+Detail 2025 color = SWITCH(TRUE(),ISBLANK([Detail change vs 2025]),"#526474",[Detail change vs 2025]<0,"#B96350","#347F78")
+
+// FactListingInventory | 
+Ordinary listings = SUM(FactListingInventory[OrdinaryCount])
+
+// FactListingInventory | 
+Unmapped ordinary listings = CALCULATE([Ordinary listings], REMOVEFILTERS(DimDivision), DimDivision[Division code] = "U")
+
+// FactListingInventory | 
+Observed mapped divisions = CALCULATE(DISTINCTCOUNT(FactListingInventory[DivisionKey]), KEEPFILTERS(DimDivision[Division code] <> "U"), FactListingInventory[OrdinaryCount] > 0)
+
+// FactListingInventory | Ranked within selected context; deterministic tie-break. Uses unique short labels; full division slicer remains available.
+Top 8 division listings = VAR T = TOPN(8,FILTER(ALLSELECTED(DimDivision[Division short]),[Ordinary listings]>0),[Ordinary listings],DESC,DimDivision[Division short],ASC)
+RETURN IF(CONTAINS(T,DimDivision[Division short],SELECTEDVALUE(DimDivision[Division short])),[Ordinary listings])
+
+// FactListingInventory | Full source label for tooltip.
+Division full label = SELECTEDVALUE(DimDivision[Division])
+
+// FactBoardCoverage | 
+Complete boards = CALCULATE(DISTINCTCOUNT(FactBoardCoverage[BoardKey]), FactBoardCoverage[Board status] = "complete")
+
+// FactBoardCoverage | 
+All NZ listings including EOI = SUM(FactBoardCoverage[NZCount])
+
+// FactBoardCoverage | 
+Retained board records = SUM(FactBoardCoverage[RetainedCount])
+
+// FactBoardCoverage | 
+Unresolved location records = SUM(FactBoardCoverage[UnresolvedLocationCount])
+
+// FactBoardCoverage | Ranked within selected context; deterministic tie-break. Employer labels are unique in the observed 45-board inventory; full IDs remain in the appendix.
+Top 10 board listings = VAR T = TOPN(10,FILTER(ALLSELECTED(DimBoard[Employer]),[All NZ listings including EOI]>0),[All NZ listings including EOI],DESC,DimBoard[Employer],ASC)
+RETURN IF(CONTAINS(T,DimBoard[Employer],SELECTEDVALUE(DimBoard[Employer])),[All NZ listings including EOI])
+
+// FactBoardCoverage | All board NZ signals, not ordinary board counts.
+Board listing signals = [All NZ listings including EOI]
+
+// FactBoardCoverage | Exact count display; original numeric measure retained.
+Retained records display = IF(NOT ISBLANK([Retained board records]),FORMAT([Retained board records],"#,##0","en-NZ"))
+
+// FactBoardCoverage | Share of retained board records with unresolved location. Not a NZ listing rate.
+Unresolved location rate = DIVIDE([Unresolved location records],[Retained board records])
+
+// FactExperience | 
+JD observations = SUM(FactExperience[ObservationCount])
+
+// FactExperience | Preserves selected board, division and title.
+JD denominator = CALCULATE([JD observations], REMOVEFILTERS(DimExperience))
+
+// FactExperience | 
+Explicit zero observations = CALCULATE([JD observations], REMOVEFILTERS(DimExperience), DimExperience[Code] = "explicit_no_experience_required")
+
+// FactExperience | 
+Experience required observations = CALCULATE([JD observations], REMOVEFILTERS(DimExperience), DimExperience[Code] = "experience_required")
+
+// FactExperience | 
+Preferred only observations = CALCULATE([JD observations], REMOVEFILTERS(DimExperience), DimExperience[Code] = "preferred_only_requirement_unknown")
+
+// FactExperience | 
+Ambiguous observations = CALCULATE([JD observations], REMOVEFILTERS(DimExperience), DimExperience[Code] = "review_conflicting_or_ambiguous")
+
+// FactExperience | 
+Unknown observations = CALCULATE([JD observations], REMOVEFILTERS(DimExperience), DimExperience[Code] = "unknown")
+
+// FactExperience | 
+Strict unresolved = CALCULATE([JD observations], REMOVEFILTERS(DimExperience), DimExperience[Resolution] = "Unresolved")
+
+// FactExperience | 
+Strict unresolved rate = DIVIDE([Strict unresolved],[JD denominator])
+
+// FactExperience | 
+Explicit zero rate = DIVIDE([Explicit zero observations],[JD denominator])
+
+// FactExperience | 
+Wording category share = DIVIDE([JD observations],[JD denominator])
+
+// FactExperience | 
+Detail boards = DISTINCTCOUNT(FactExperience[BoardKey])
+
+// FactExperience | Wording category.
+Wording color = SWITCH(SELECTEDVALUE(DimExperience[Code]),"explicit_no_experience_required","#347F78","experience_required","#B96350","preferred_only_requirement_unknown","#C9A66C","review_conflicting_or_ambiguous","#A8B9BD","unknown","#CDD8DA","#526474")
+
+// FactExperience | Zero for observed cohort; blank if no JD observations.
+Matrix zero = IF([JD denominator]>0,COALESCE([Explicit zero observations],0))
+
+// FactExperience | Zero for observed cohort; blank if no JD observations.
+Matrix required = IF([JD denominator]>0,COALESCE([Experience required observations],0))
+
+// FactExperience | Zero for observed cohort; blank if no JD observations.
+Matrix unresolved = IF([JD denominator]>0,COALESCE([Strict unresolved],0))
+
+// FactAIReview | 
+AI outcome observations = SUM(FactAIReview[OutcomeCount])
+
+// FactAIReview | 
+AI outcome denominator = CALCULATE([AI outcome observations], REMOVEFILTERS(DimAIOutcome))
+
+// FactAIReview | 
+AI outcome share = DIVIDE([AI outcome observations],[AI outcome denominator])
+
+// FactAIReview | 
+AI likely accessible = CALCULATE([AI outcome observations], REMOVEFILTERS(DimAIOutcome), DimAIOutcome[AI outcome] = "Likely accessible")
+
+// FactAIReview | 
+AI likely experienced = CALCULATE([AI outcome observations], REMOVEFILTERS(DimAIOutcome), DimAIOutcome[AI outcome] = "Likely experienced")
+
+// FactAIReview | 
+AI uncertain = CALCULATE([AI outcome observations], REMOVEFILTERS(DimAIOutcome), DimAIOutcome[AI outcome] = "Uncertain")
+
+// FactAIReview | Provisional outcome.
+AI outcome color = SWITCH(SELECTEDVALUE(DimAIOutcome[AI outcome]),"Likely accessible","#347F78","Likely experienced","#B96350","Uncertain","#A8B9BD","#526474")
+
+// FactAIReview | Likely accessible / assessed outcomes, not accuracy.
+AI accessible share = DIVIDE([AI likely accessible],[AI outcome denominator])
+
+// FactAIReview | Likely experienced / assessed outcomes.
+AI experienced share = DIVIDE([AI likely experienced],[AI outcome denominator])
+
+// FactAIReview | Uncertain / assessed outcomes.
+AI uncertain share = DIVIDE([AI uncertain],[AI outcome denominator])
+
+// FactAIProgress | 
+AI selected = SUM(FactAIProgress[SelectedCount])
+
+// FactAIProgress | 
+AI assessed = SUM(FactAIProgress[AssessedCount])
+
+// FactAIProgress | 
+AI remaining = [AI selected] - [AI assessed]
+
+// FactAIProgress | Completion, not accuracy.
+AI completion rate = DIVIDE([AI assessed],[AI selected])
+
+// FactSourceAudit | 25,558 audit rows, not loaded historical index values or job counts.
+Audited index observations = SUM(FactSourceAudit[NormalizedRows])
+
+// FactSourceAudit | Exact card display, numeric measure retained.
+Audit rows display = IF(NOT ISBLANK([Audited index observations]),FORMAT([Audited index observations],"#,##0","en-NZ"))

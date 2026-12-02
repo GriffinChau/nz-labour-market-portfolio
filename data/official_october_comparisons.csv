@@ -1,0 +1,32 @@
+series_group,dimension,oct_2019,oct_2025,oct_2026,change_vs_2019_pct,change_vs_2025_pct
+Industry,Business services,73.6,48.6,45.3,-38.45,-6.79
+Industry,Construction,258.7,170.1,182.5,-29.45,7.29
+Industry,Education,243.6,251.7,178.6,-26.68,-29.04
+Industry,Health care,232.7,236.7,248.8,6.92,5.11
+Industry,Hospitality,268.3,182.2,190.7,-28.92,4.67
+Industry,IT,67.6,35.1,28.7,-57.54,-18.23
+Industry,Manufacturing,263.3,167.2,184.3,-30.00,10.23
+Industry,Other,291.2,243.5,248.9,-14.53,2.22
+Industry,Primary,334.8,298.9,328.4,-1.91,9.87
+Industry,Sales,130.3,74.3,78.6,-39.68,5.79
+Occupation,Clerical and Administrative Workers,88.5,51.2,49.6,-43.95,-3.13
+Occupation,Community and Personal Service Workers,270.9,217,226.9,-16.24,4.56
+Occupation,Labourers,502.9,264.4,259.1,-48.48,-2.00
+Occupation,Machinery Operators and Drivers,412.2,257.8,245.6,-40.42,-4.73
+Occupation,Managers,126.7,88.7,92.8,-26.76,4.62
+Occupation,Professionals,115.5,95.8,87.3,-24.42,-8.87
+Occupation,Sales Workers,124.9,70.5,67.8,-45.72,-3.83
+Occupation,Technicians and Trades Workers,225.7,156.9,179.2,-20.60,14.21
+Region,Auckland,113.3,59.9,57,-49.69,-4.84
+Region,Canterbury,198.5,175.2,189.9,-4.33,8.39
+Region,North Island Other,260.7,204.6,223.9,-14.12,9.43
+Region,South Island Other,351.3,325.6,368.3,4.84,13.11
+Region,Wellington,104.8,65.2,62.3,-40.55,-4.45
+Skill,Highly-Skilled,111.5,84.2,85.4,-23.41,1.43
+Skill,Low-Skilled,144.6,88.2,84.4,-41.63,-4.31
+Skill,Semi-Skilled,282.6,199.4,230,-18.61,15.35
+Skill,Skilled,161.3,131.1,114.4,-29.08,-12.74
+Skill,SkilledIndex,137.4,104.8,104.3,-24.09,-0.48
+Skill,Unskilled,228.8,120.7,128.5,-43.84,6.46
+Skill,UnskilledIndex,163.6,95.5,94.3,-42.36,-1.26
+Total,TOTALS,147,103.4,103.5,-29.59,0.10

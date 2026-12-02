@@ -1,0 +1,15 @@
+// Run each query individually after Refresh in DAX Query View.
+// Expected 865,916,45,224,4,16,204,100,20,80,9,7,4,25558,93.
+EVALUATE ROW("Ordinary",[Ordinary listings],"All NZ",[All NZ listings including EOI],"Boards",[Complete boards],"JD",[JD denominator],"Zero",[Explicit zero observations],"Required",[Experience required observations],"Unresolved",[Strict unresolved],"Selected",[AI selected],"Assessed",[AI assessed],"Remaining",[AI remaining],"Accessible",[AI likely accessible],"Experienced",[AI likely experienced],"Uncertain",[AI uncertain],"Audit rows",[Audited index observations],"Loaded index",[Loaded index values])
+// Expected 31 rows, correct same-series index changes.
+EVALUATE SUMMARIZECOLUMNS(DimSeries[Series label],"2019",[Oct 2019 index],"2025",[Oct 2025 index],"2026",[Oct 2026 index],"Change 2019",[Change vs 2019],"Change 2025",[Change vs 2025])
+// Expected blank when multiple series and periods.
+EVALUATE ROW("All index",[Index value],"All change",[Change vs 2019])
+
+// V2 default IT: 28.7, -57.54%, -18.23%.
+EVALUATE ROW("Default",[Detail series display],"Index",CALCULATE([Detail index],DimPeriod[PeriodKey]=202610),"Change 2019",[Detail change vs 2019],"Change 2025",[Detail change vs 2025])
+// V2 matrix: 4 / 16 / 204 / 224 total.
+EVALUATE SUMMARIZECOLUMNS(DimTitleStage[Title stage],"Zero",[Matrix zero],"Required",[Matrix required],"Unresolved",[Matrix unresolved],"Total",[JD denominator])
+
+// V2.2: expected 2034,645,31.7109%; AI shares 45%,35%,20%.
+EVALUATE ROW("Retained",[Retained board records],"Unresolved",[Unresolved location records],"Rate",[Unresolved location rate],"Accessible",[AI accessible share],"Experienced",[AI experienced share],"Uncertain",[AI uncertain share])

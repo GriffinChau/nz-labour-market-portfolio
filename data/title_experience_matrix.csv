@@ -1,0 +1,8 @@
+title,explicit_zero,required,unresolved,total
+Graduate,4,0,1,5
+Junior,0,1,1,2
+Senior,0,0,21,21
+Lead,0,1,2,3
+Manager,0,5,41,46
+Director,0,3,7,10
+Unknown,0,6,131,137

@@ -1,0 +1,20 @@
+{
+  "official_index_audit_rows": 25558,
+  "actual_index_cells": 93,
+  "ordinary_listings": 865,
+  "complete_boards": 45,
+  "all_nz_signals": 916,
+  "retained_records": 2034,
+  "unresolved_location_records": 645,
+  "jd_observations": 224,
+  "explicit_zero": 4,
+  "experience_required": 16,
+  "strict_unresolved": 204,
+  "ai_selected": 100,
+  "ai_assessed": 20,
+  "ai_outcomes": {
+    "Likely accessible": 9,
+    "Likely experienced": 7,
+    "Uncertain": 4
+  }
+}
